@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личный список задач, который сохраняется в браузере.">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Список задач</h1>
+      <p>Запишите то, что хотите сделать.</p>
+    </header>
+    <form id="task-form">
+      <label for="task-input">Новая задача</label>
+      <div class="entry">
+        <input id="task-input" name="task" maxlength="160" placeholder="Например, отправить письмо" required>
+        <button class="add" type="submit">Добавить</button>
+      </div>
+    </form>
+    <p id="storage-error" class="error" role="alert" hidden>Браузер заблокировал сохранение. Задачи доступны до закрытия страницы.</p>
+    <section aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Мои задачи</h2>
+        <p id="progress" aria-live="polite"></p>
+      </div>
+      <p class="empty" id="empty">Список пока пуст. Добавьте первую задачу выше.</p>
+      <ul id="tasks"></ul>
+    </section>
+  </main>
+  <template id="task-row">
+    <li class="task">
+      <label><input type="checkbox"><span></span></label>
+      <button class="remove" type="button">Удалить</button>
+    </li>
+  </template>
+</body>
+</html>
